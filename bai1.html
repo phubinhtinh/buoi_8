@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+<script>
+    const thu_vien = {
+        danh_sach : [],
+        tim_sach: function(tim_tieu_de){
+            for(let i of this.danh_sach){
+                if(i.tieu_de === tim_tieu_de){
+                    return i;
+                }
+                else{
+                    return null;
+                }
+            }
+        },
+
+        muon_sach: function(tim_tieu_de){
+            let luu_tru_sach = this.tim_sach(tim_tieu_de);
+            if(luu_tru_sach && luu_tru_sach.da_muon === "false"){
+                console.log(`Đã mượn ${luu_tru_sach.tieu_de} thành công`);
+            }
+            else{
+                console.log("Sách đã được mượn hoặc sách không có");
+            }
+        }
+
+    }
+    // them phương thức vào obj
+    thu_vien.them_sach = function(){
+
+        sach = {
+            tieu_de : prompt('Nhập tiêu đề: '),
+            tac_gia : prompt('Tác giả: '),
+            nam_xuat_ban : prompt('Năm xuất bản: '),
+            da_muon : prompt('Đã được người khác mượn hay chưa: ')
+
+        }
+        this.danh_sach.push(sach);
+        console.log(`Đã thêm sách thành công`);
+    }
+
+    while(true){
+        thu_vien.them_sach();
+        
+        check = prompt("Bạn có muốn thoát khỏi chương trình: (nhập có/không)");
+        if(check === "có") break;
+    }
+   
+   if(thu_vien.danh_sach.length === 0){
+        console.log("Không Có Sách");
+   }
+   else{
+        let ten_tieu_de = "sách toán";
+        thu_vien.muon_sach(ten_tieu_de);
+   }
+
+   console.log(thu_vien.danh_sach);
+</script>
+</html>

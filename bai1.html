@@ -24,7 +24,7 @@
 
         muon_sach: function(tim_tieu_de){
             let luu_tru_sach = this.tim_sach(tim_tieu_de);
-            if(luu_tru_sach && luu_tru_sach.da_muon === "false"){
+            if(luu_tru_sach && luu_tru_sach.da_muon === false){
                 console.log(`Đã mượn ${luu_tru_sach.tieu_de} thành công`);
             }
             else{
@@ -40,7 +40,7 @@
             tieu_de : prompt('Nhập tiêu đề: '),
             tac_gia : prompt('Tác giả: '),
             nam_xuat_ban : prompt('Năm xuất bản: '),
-            da_muon : prompt('Đã được người khác mượn hay chưa: ')
+            da_muon : Boolean(prompt('Đã được người khác mượn hay chưa: (nhập true/false)'))
 
         }
         this.danh_sach.push(sach);
